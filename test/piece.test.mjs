@@ -102,7 +102,8 @@ for (const [i, item] of catalog.triggers.entries())
         auth,
         store,
         webhookUrl,
-        propsValue: configuration,
+        // Activepieces adds the connection to the settings; it must not reach Plandalf.
+        propsValue: { ...configuration, auth },
       });
       assert.deepEqual(check().body, {
         url: webhookUrl,
@@ -150,7 +151,7 @@ for (const [i, item] of catalog.actions.entries())
     const propsValue = Object.fromEntries(
       item.props.map((p) => [p.key, p.default ?? 'sample'])
     );
-    const run = () => plandalf.actions[i].run({ auth, propsValue });
+    const run = () => plandalf.actions[i].run({ auth, propsValue: { ...propsValue, auth } });
     const check = expectRequest('POST', path, { ok: true });
     assert.deepEqual(await run(), { ok: true });
     assert.deepEqual(check().body, { input: propsValue });

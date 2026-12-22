@@ -4,10 +4,11 @@ Start [Activepieces](https://www.activepieces.com) flows from Plandalf checkouts
 
 ## Install
 
-In Activepieces, open **Settings → My Pieces → Install Piece** and enter the package name:
+On a self-hosted Activepieces, open **Platform Admin → Pieces → Install Piece**. Keep **Package Type** on **NPM Registry**, then enter the package name and the version:
 
 ```
 @plandalf/piece-plandalf
+0.1.1
 ```
 
 It needs Activepieces 0.88.2 or later.

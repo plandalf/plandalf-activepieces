@@ -1,5 +1,5 @@
 import { HttpMethod } from '@activepieces/pieces-common';
-import { request } from '../api.js';
+import { request, settingsOnly } from '../api.js';
 
 type Result = {
   skipped?: boolean;
@@ -17,7 +17,7 @@ export async function runAction(
   const { body } = await request<Result>(apiKey, {
     method: HttpMethod.POST,
     path: '/automation/actions/' + key,
-    body: { input },
+    body: { input: settingsOnly(input) },
   });
   if (body.skipped === true || body.status === 'failed') {
     throw new Error(

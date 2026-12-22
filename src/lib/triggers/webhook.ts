@@ -1,7 +1,7 @@
 import { HttpMethod } from '@activepieces/pieces-common';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import type { Store } from '@activepieces/pieces-framework';
-import { request } from '../api.js';
+import { request, settingsOnly } from '../api.js';
 
 type Subscription = {
   endpointId: string;
@@ -20,7 +20,7 @@ export async function subscribe(
     {
       method: HttpMethod.POST,
       path: '/automation/triggers/' + key + '/subscriptions',
-      body: { url, configuration },
+      body: { url, configuration: settingsOnly(configuration) },
     }
   );
   if (!body.id) throw new Error('Missing Plandalf webhook endpoint ID.');

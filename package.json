@@ -1,6 +1,6 @@
 {
   "name": "@plandalf/piece-plandalf",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Plandalf for Activepieces: checkout, invoice, upsell and partner triggers and actions",
   "main": "./src/index.js",

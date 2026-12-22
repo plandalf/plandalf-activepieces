@@ -13,6 +13,11 @@ export function connectionHeaders(apiKey: string) {
   return { Authorization: 'Bearer ' + apiKey, Accept: 'application/json' };
 }
 
+/** Activepieces puts the connection in a step's settings. Only the settings go to Plandalf, never the API key. */
+export function settingsOnly({ auth: _connection, ...settings }: Record<string, unknown>) {
+  return settings;
+}
+
 export async function request<T>(apiKey: string, options: Request) {
   const { path, method, body, queryParams } = options;
   return httpClient.sendRequest<T>({
